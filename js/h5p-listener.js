@@ -1,8 +1,18 @@
-(function () {
-  if (typeof H5P === "undefined") {
-    console.error("❌ H5P not found");
+(function waitForH5P() {
+  if (window.H5P && H5P.externalDispatcher) {
+    console.log("✅ H5P found, listener attached");
+
+    H5P.externalDispatcher.on("xAPI", function (event) {
+      console.log("📦 xAPI event:", event);
+    });
+
     return;
   }
+
+  setTimeout(waitForH5P, 300);
+})();
+
+(function () {
 
   if (window.H5P && H5P.externalDispatcher) {
         console.log("✅ H5P Ready");
@@ -31,4 +41,5 @@
     });
   });
 })();
+
 
