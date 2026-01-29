@@ -4,6 +4,12 @@
     return;
   }
 
+  if (window.H5P && H5P.externalDispatcher) {
+        console.log("✅ H5P Ready");
+    } else {
+        console.error("❌ H5P belum siap");
+    }
+
   H5P.externalDispatcher.on("xAPI", function (event) {
     console.log("📦 RAW xAPI EVENT:", event);
 
@@ -25,3 +31,4 @@
     });
   });
 })();
+
